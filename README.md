@@ -6,8 +6,11 @@
 > 不承诺爆款，不卖课，不接平台 API。  
 > 只帮你把范围缩小、把利润算清、把失败原因诊断出来。
 
+![选品作战台](assets/ops.png)
+
 ## 在线版
 
+- 首页：https://ybai111.github.io/selection-os/
 - 选品作战台：https://ybai111.github.io/selection-os/ops.html
 - 完整流程：https://github.com/ybai111/selection-os/blob/main/full-playbook.md
 

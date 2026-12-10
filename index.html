@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Selection OS · 选品作战台</title>
+<meta name="description" content="3 方向 → 9 候选 → 6 门槛 → 7 天测款。给淘宝/拼多多个人店 0-1 的选品与首单流程。" />
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --paper: #fffdf8;
+    --ink: #1d2a2b;
+    --muted: #6d7778;
+    --amber: #a65a12;
+    --green: #12312d;
+    --line: #e4dccd;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.65;
+  }
+  a { color: inherit; }
+  .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(246, 241, 232, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px; gap: 20px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; font-weight: 800; letter-spacing: .5px;
+  }
+  .mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--amber); color: #fff;
+    display: grid; place-items: center;
+    font-family: Georgia, "Songti SC", serif; font-size: 18px;
+  }
+  .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+  .nav-links a { text-decoration: none; }
+  .nav-links a:hover { color: var(--amber); }
+
+  .hero { padding: 86px 0 34px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 2.4px; text-transform: uppercase;
+    color: var(--amber); font-weight: 800; margin-bottom: 22px;
+  }
+  h1 {
+    font-family: Georgia, "Songti SC", "Noto Serif SC", serif;
+    font-size: clamp(42px, 7vw, 84px);
+    line-height: 1.12; letter-spacing: -2px;
+    margin: 0 0 26px; font-weight: 700;
+  }
+  h1 em { color: var(--amber); font-style: normal; }
+  .lede {
+    font-size: clamp(17px, 2vw, 21px); color: #3f4d4f;
+    max-width: 760px; margin: 0 0 30px;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--paper);
+    text-decoration: none; font-weight: 700; font-size: 15px;
+  }
+  .btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn:hover { transform: translateY(-1px); }
+  .meta { margin-top: 18px; font-size: 13px; color: var(--muted); }
+
+  .shot {
+    margin: 44px 0 0; border: 1px solid var(--line);
+    border-radius: 18px; overflow: hidden; background: var(--paper);
+    box-shadow: 0 24px 60px rgba(29, 42, 43, .08);
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  section { padding: 72px 0 0; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+  h2 {
+    font-family: Georgia, "Songti SC", "Noto Serif SC", serif;
+    font-size: clamp(28px, 4vw, 44px); line-height: 1.2;
+    margin: 0; letter-spacing: -1px;
+  }
+  .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 16px; padding: 26px 24px;
+  }
+  .card .num { font-size: 12px; letter-spacing: 2px; color: var(--amber); font-weight: 800; }
+  .card h3 { margin: 10px 0 8px; font-size: 21px; }
+  .card p { margin: 0; color: #4b585a; font-size: 15px; }
+
+  .steps { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .step {
+    display: grid; grid-template-columns: 84px 1fr; gap: 20px;
+    padding: 24px 0; border-bottom: 1px solid var(--line);
+  }
+  .step .idx {
+    font-family: Georgia, "Songti SC", serif; font-size: 30px;
+    color: var(--amber); line-height: 1;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 19px; }
+  .step p { margin: 0; color: #4b585a; font-size: 15px; }
+
+  .repo-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
+  .link-list { display: grid; gap: 10px; }
+  .link-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--paper); text-decoration: none; font-size: 15px;
+  }
+  .link-item:hover { border-color: var(--amber); }
+  .link-item span { color: var(--muted); font-size: 13px; }
+  .note {
+    background: #f0e8da; border: 1px solid #e0d2bd; border-radius: 16px;
+    padding: 24px; color: #3f4d4f; font-size: 14px;
+  }
+  .note b { color: var(--ink); }
+
+  footer {
+    margin-top: 84px; padding: 30px 0 44px;
+    border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13px;
+  }
+  footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .repo-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .step { grid-template-columns: 56px 1fr; gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./"><span class="mark">选</span> Selection OS</a>
+    <nav class="nav-links">
+      <a href="ops.html">在线工具</a>
+      <a href="https://github.com/ybai111/selection-os/blob/main/full-playbook.md">完整流程</a>
+      <a href="https://github.com/ybai111/selection-os">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Selection OS · 2026</div>
+    <h1>把选品从“感觉”，<br>变成<em>“排除法”</em>。</h1>
+    <p class="lede">
+      3 个方向 → 9 个候选 → 6 个门槛 → 7 天测款。<br>
+      给淘宝/拼多多个人店 0-1 的一套可执行流程：先排除不能做的，再跑通第一单。
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="ops.html">打开在线工具 →</a>
+      <a class="btn" href="https://github.com/ybai111/selection-os/blob/main/full-playbook.md">读完整 7 步</a>
+    </div>
+    <div class="meta">无需安装 · 无需联网 · 数据只存在浏览器本地</div>
+  </section>
+
+  <div class="shot">
+    <img src="assets/ops.png" alt="选品作战台界面截图：候选池、评分、利润、测款与复盘" />
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>先缩小范围，再谈爆款</h2>
+      <p>不是找“最好的品”，是快速排除 C/D。</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="num">01 / 范围</div>
+        <h3>3 个方向 → 9 个候选</h3>
+        <p>先定人群/场景/供应链优势，每个方向 3 个具体产品。不要一上来就看大类目。</p>
+      </div>
+      <div class="card">
+        <div class="num">02 / 门槛</div>
+        <h3>6 个门槛，只留 A/B</h3>
+        <p>需求、竞争、利润、3 秒差异、供应链、合规。任何一个不过，直接淘汰。</p>
+      </div>
+      <div class="card">
+        <div class="num">03 / 验证</div>
+        <h3>7 天测款，用数据说话</h3>
+        <p>100 访客 / 10 单 / 退货 ≤10% / 单均毛利 ≥¥15。不达标先改，不急着换品。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>从 0 到第一单：7 步</h2>
+      <p>每一步都有产出物和检查表。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="idx">00</div><div><h3>准备</h3><p>预算、时间、3 个问题：我懂谁、能触达谁、解决什么问题。</p></div></div>
+      <div class="step"><div class="idx">01</div><div><h3>开店</h3><p>实名/人脸/保证金（本人），店名、地址、运费、客服。</p></div></div>
+      <div class="step"><div class="idx">02</div><div><h3>选品</h3><p>3 方向 → 9 候选 → 6 门槛；只给 A/B 打样。</p></div></div>
+      <div class="step"><div class="idx">03</div><div><h3>供应商 + 打样</h3><p>1688 问 3 家、买 2 家样品；样品不过，不上架。</p></div></div>
+      <div class="step"><div class="idx">04</div><div><h3>上架</h3><p>标题、5 图、详情 8 块、价格/库存/运费/退货地址。</p></div></div>
+      <div class="step"><div class="idx">05</div><div><h3>发布</h3><p>手机端预览；发布后自检搜索、SKU、运费、详情、链接。</p></div></div>
+      <div class="step"><div class="idx">06</div><div><h3>首单履约</h3><p>1688 同款下单、无痕发货、24h 回填单号、记录成本。</p></div></div>
+      <div class="step"><div class="idx">07</div><div><h3>7 天复盘</h3><p>加码 / 优化 / 淘汰；把真实数据回填工具。</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>仓库里有什么</h2>
+      <p>全部本地、无后端、无追踪。</p>
+    </div>
+    <div class="repo-grid">
+      <div class="link-list">
+        <a class="link-item" href="ops.html">选品作战台 <span>在线使用</span></a>
+        <a class="link-item" href="https://github.com/ybai111/selection-os/blob/main/full-playbook.md">完整 7 步流程 <span>full-playbook.md</span></a>
+        <a class="link-item" href="https://github.com/ybai111/selection-os/blob/main/selection-playbook.md">选品方法 <span>selection-playbook.md</span></a>
+        <a class="link-item" href="https://github.com/ybai111/selection-os/blob/main/templates/launch-checklist.md">上架/首单/复盘检查表 <span>launch-checklist.md</span></a>
+        <a class="link-item" href="https://github.com/ybai111/selection-os">GitHub 仓库 <span>源码 / Issue / PR</span></a>
+      </div>
+      <div class="note">
+        <p><b>适合谁：</b>淘宝/拼多多个人店、0-1 新手、实物、1 件代发、低库存、不投大推广。</p>
+        <p><b>不做什么：</b>不承诺爆款；不接平台 API；不自动发布/下单/退款；不覆盖跨境、AI 玩具、电子产品的 FCC/CE/CPSIA/COPPA 等认证。</p>
+        <p><b>数据：</b>示例供应商/商品均为脱敏示例；平台规则和价格会变，执行前重新核验。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Selection OS · 选品作战台 · 2026</span>
+    <span>代码 MIT · 文档 CC BY-NC 4.0</span>
+  </div>
+</footer>
+
+</body>
+</html>
