@@ -6,6 +6,11 @@
 > 不承诺爆款，不卖课，不接平台 API。  
 > 只帮你把范围缩小、把利润算清、把失败原因诊断出来。
 
+## 在线版
+
+- 选品作战台：https://ybai111.github.io/selection-os/ops.html
+- 完整流程：https://github.com/ybai111/selection-os/blob/main/full-playbook.md
+
 ---
 
 ## 里面有什么
@@ -15,6 +20,7 @@
 - `ops.html` — 选品作战台：候选池、评分、利润/定价、供应商/样品、7 天测款、复盘；本地存储 + JSON 导入导出。
 - `templates/listing-copy.md` — 标题、详情、客服快捷语、主图脚本模板。
 - `templates/launch-checklist.md` — 上架 12 项、发布 6 项、首单 8 项、7 天复盘 7 项，打印即用。
+- `red-skill/SKILL.md` — 可上传到小红书 Red Skill 的选品教练提示词（Markdown）。
 
 ---
 
