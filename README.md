@@ -18,6 +18,8 @@
 
 ## 里面有什么
 
+- `index.html` — GitHub Pages 首页（在线入口 + 流程概览）。
+- `assets/ops.png` — 选品作战台界面截图。
 - `full-playbook.md` — **从 0 到第一单的完整 7 步**：准备 → 开店 → 选品 → 供应商/打样 → 上架 → 发布 → 首单履约 → 7 天复盘；含 Agent/用户分工、检查表、失败模式。
 - `selection-playbook.md` — 固定选品顺序：who/leverage → 平台 → 3 方向 → 9 候选 → 6 门槛 → 7 天测款。
 - `ops.html` — 选品作战台：候选池、评分、利润/定价、供应商/样品、7 天测款、复盘；本地存储 + JSON 导入导出。
