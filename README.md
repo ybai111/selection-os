@@ -8,11 +8,13 @@
 
 ![选品作战台](assets/ops.png)
 
-## 在线版
+## 在线预览（静态演示）
 
 - 首页：https://ybai111.github.io/selection-os/
-- 选品作战台：https://ybai111.github.io/selection-os/ops.html
+- 工具演示：https://ybai111.github.io/selection-os/ops.html
 - 完整流程：https://github.com/ybai111/selection-os/blob/main/full-playbook.md
+
+> `ops.html` 是纯静态的手动工具：不调用 AI/API，不需要 Key，不会自动生成选品。候选、竞品数据和成本由你手动填写，数据只存浏览器 localStorage。
 
 ---
 
@@ -22,7 +24,7 @@
 - `assets/ops.png` — 选品作战台界面截图。
 - `full-playbook.md` — **从 0 到第一单的完整 7 步**：准备 → 开店 → 选品 → 供应商/打样 → 上架 → 发布 → 首单履约 → 7 天复盘；含 Agent/用户分工、检查表、失败模式。
 - `selection-playbook.md` — 固定选品顺序：who/leverage → 平台 → 3 方向 → 9 候选 → 6 门槛 → 7 天测款。
-- `ops.html` — 选品作战台：候选池、评分、利润/定价、供应商/样品、7 天测款、复盘；本地存储 + JSON 导入导出。
+- `ops.html` — 手动选品作战台：候选池、评分、利润/定价、供应商/样品、7 天测款、复盘；本地存储 + JSON 导入导出；无 AI/API/Key。
 - `templates/listing-copy.md` — 标题、详情、客服快捷语、主图脚本模板。
 - `templates/launch-checklist.md` — 上架 12 项、发布 6 项、首单 8 项、7 天复盘 7 项，打印即用。
 - `red-skill/SKILL.md` — 可上传到小红书 Red Skill 的选品教练提示词（Markdown）。
