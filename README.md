@@ -1,10 +1,10 @@
-# 选品作战台 · Selection OS
+# Selection OS · 从 0 到出单的卖货 SOP
 
-一个本地、无后端的选品与首个商品验证工具。  
-适合淘宝/拼多多个人店、0–1 新手、想用数据而不是“感觉”选品的人。
+一套可复制的淘宝/拼多多个人店卖货流程：开店 → 选品 → 供应商 → 上架 → 发布 → 首单 → 复盘。  
+**选品只是第 2 步**，不用在这里无限打磨。
 
 > 不承诺爆款，不卖课，不接平台 API。  
-> 只帮你把范围缩小、把利润算清、把失败原因诊断出来。
+> AI 负责导航/填写/检查，你负责登录/实名/付款/收货/拍板。
 
 ![选品作战台](assets/ops.png)
 
@@ -20,22 +20,23 @@
 
 ## 里面有什么
 
-- `index.html` — GitHub Pages 首页（在线入口 + 流程概览）。
-- `assets/ops.png` — 选品作战台界面截图。
 - `full-playbook.md` — **从 0 到第一单的完整 7 步**：准备 → 开店 → 选品 → 供应商/打样 → 上架 → 发布 → 首单履约 → 7 天复盘；含 Agent/用户分工、检查表、失败模式。
+- `skill/SKILL.md` — **完整执行 Skill**：从 0 到第一单的 SOP，含用户/AI 分工、发布页 React state、图片删除、SKU、材质、运费、退货地址、首单履约、客服、复盘和 12 个踩坑处理。可直接交给 AI 助手执行。
+- `skill/references/selection-coach.md` — 选品教练提示词（3 方向 → 9 候选 → 6 门槛），可选。
 - `selection-playbook.md` — 固定选品顺序：who/leverage → 平台 → 3 方向 → 9 候选 → 6 门槛 → 7 天测款。
 - `ops.html` — 手动选品作战台：候选池、评分、利润/定价、供应商/样品、7 天测款、复盘；本地存储 + JSON 导入导出；无 AI/API/Key。
 - `templates/listing-copy.md` — 标题、详情、客服快捷语、主图脚本模板。
 - `templates/launch-checklist.md` — 上架 12 项、发布 6 项、首单 8 项、7 天复盘 7 项，打印即用。
-- `red-skill/SKILL.md` — 可上传到小红书 Red Skill 的选品教练提示词（Markdown）。
+- `index.html` — GitHub Pages 首页（流程概览 + 入口）。
+- `assets/ops.png` — 选品工具界面截图。
 
 ---
 
 ## 快速开始
 
 1. 先读 `full-playbook.md`，知道从开店到第一单要经过哪 7 步。
-2. 下载/克隆本仓库。
-3. 双击 `ops.html`，用浏览器打开（无需安装、无需联网）。
+2. 想让 AI 带着执行：把 `skill/SKILL.md` 交给你的 AI 助手（Claude Code / Cursor / OpenCode 等），按里面的 0→7 步走。
+3. 只做选品：双击 `ops.html`，用浏览器打开（无需安装、无需联网）。
 4. 再读 `selection-playbook.md` 的 6 个门槛。
 5. 在 `ops.html` 里新增候选，填**同规格**竞品价格/销量/评价、1688 成本、供应商、3 秒差异。
 6. 只有 A/B 才打样；C/D 直接淘汰。

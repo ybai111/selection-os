@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Selection OS · 选品作战台</title>
-<meta name="description" content="3 方向 → 9 候选 → 6 门槛 → 7 天测款。给淘宝/拼多多个人店 0-1 的选品与首单流程。" />
+<title>Selection OS · 从 0 到出单的卖货 SOP</title>
+<meta name="description" content="从开店到第一单的 7 步卖货 SOP。选品只是第 2 步；附可执行 Skill 与本地选品工具。" />
 <style>
   :root {
     --bg: #f6f1e8;
@@ -59,14 +59,14 @@
   }
   h1 {
     font-family: Georgia, "Songti SC", "Noto Serif SC", serif;
-    font-size: clamp(42px, 7vw, 84px);
-    line-height: 1.12; letter-spacing: -2px;
+    font-size: clamp(40px, 6.6vw, 78px);
+    line-height: 1.14; letter-spacing: -2px;
     margin: 0 0 26px; font-weight: 700;
   }
   h1 em { color: var(--amber); font-style: normal; }
   .lede {
     font-size: clamp(17px, 2vw, 21px); color: #3f4d4f;
-    max-width: 760px; margin: 0 0 30px;
+    max-width: 780px; margin: 0 0 30px;
   }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .btn {
@@ -78,13 +78,6 @@
   .btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
   .btn:hover { transform: translateY(-1px); }
   .meta { margin-top: 18px; font-size: 13px; color: var(--muted); }
-
-  .shot {
-    margin: 44px 0 0; border: 1px solid var(--line);
-    border-radius: 18px; overflow: hidden; background: var(--paper);
-    box-shadow: 0 24px 60px rgba(29, 42, 43, .08);
-  }
-  .shot img { display: block; width: 100%; height: auto; }
 
   section { padding: 72px 0 0; }
   .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
@@ -107,14 +100,26 @@
   .steps { display: grid; gap: 0; border-top: 1px solid var(--line); }
   .step {
     display: grid; grid-template-columns: 84px 1fr; gap: 20px;
-    padding: 24px 0; border-bottom: 1px solid var(--line);
+    padding: 22px 0; border-bottom: 1px solid var(--line);
   }
   .step .idx {
     font-family: Georgia, "Songti SC", serif; font-size: 30px;
     color: var(--amber); line-height: 1;
   }
-  .step h3 { margin: 0 0 6px; font-size: 19px; }
+  .step h3 { margin: 0 0 5px; font-size: 19px; }
   .step p { margin: 0; color: #4b585a; font-size: 15px; }
+  .step .tag {
+    display: inline-block; margin-left: 8px; padding: 2px 8px;
+    border: 1px solid var(--line); border-radius: 999px;
+    font-size: 11px; color: var(--muted); vertical-align: 2px;
+  }
+
+  .shot {
+    margin: 0; border: 1px solid var(--line);
+    border-radius: 18px; overflow: hidden; background: var(--paper);
+    box-shadow: 0 24px 60px rgba(29, 42, 43, .08);
+  }
+  .shot img { display: block; width: 100%; height: auto; }
 
   .repo-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
   .link-list { display: grid; gap: 10px; }
@@ -130,6 +135,8 @@
     padding: 24px; color: #3f4d4f; font-size: 14px;
   }
   .note b { color: var(--ink); }
+  .note p { margin: 0 0 12px; }
+  .note p:last-child { margin-bottom: 0; }
 
   footer {
     margin-top: 84px; padding: 30px 0 44px;
@@ -152,8 +159,8 @@
   <div class="wrap nav">
     <a class="brand" href="./"><span class="mark">选</span> Selection OS</a>
     <nav class="nav-links">
-      <a href="ops.html">工具演示</a>
-      <a href="https://github.com/ybai111/selection-os/blob/main/full-playbook.md">完整流程</a>
+      <a href="https://github.com/ybai111/selection-os/blob/main/full-playbook.md">完整 SOP</a>
+      <a href="https://github.com/ybai111/selection-os/blob/main/skill/SKILL.md">执行 Skill</a>
       <a href="https://github.com/ybai111/selection-os">GitHub</a>
     </nav>
   </div>
@@ -162,43 +169,39 @@
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow">Selection OS · 2026</div>
-    <h1>把选品从“感觉”，<br>变成<em>“排除法”</em>。</h1>
+    <div class="eyebrow">Store SOP · 2026</div>
+    <h1>从 0 到出单，<br>一套<em>可复制的卖货 SOP</em>。</h1>
     <p class="lede">
-      3 个方向 → 9 个候选 → 6 个门槛 → 7 天测款。<br>
-      给淘宝/拼多多个人店 0-1 的一套可执行流程：先排除不能做的，再跑通第一单。
+      选品只是第 2 步。<br>
+      开店 → 选品 → 供应商 → 上架 → 发布 → 首单 → 复盘。
     </p>
     <div class="actions">
-      <a class="btn primary" href="ops.html">打开工具演示 →</a>
-      <a class="btn" href="https://github.com/ybai111/selection-os/blob/main/full-playbook.md">读完整 7 步</a>
+      <a class="btn primary" href="https://github.com/ybai111/selection-os/blob/main/full-playbook.md">读完整 SOP →</a>
+      <a class="btn" href="https://github.com/ybai111/selection-os/blob/main/skill/SKILL.md">看执行 Skill</a>
     </div>
-    <div class="meta">静态页面 · 无后端 · 无 API Key · 不自动生成候选 · 数据只存浏览器</div>
+    <div class="meta">AI 负责导航/填写/检查；你负责登录/实名/付款/收货。无 AI Key，无自动生成。</div>
   </section>
-
-  <div class="shot">
-    <img src="assets/ops.png" alt="选品作战台界面截图：候选池、评分、利润、测款与复盘" />
-  </div>
 
   <section>
     <div class="section-head">
-      <h2>先缩小范围，再谈爆款</h2>
-      <p>不是找“最好的品”，是快速排除 C/D。</p>
+      <h2>它不是选品教程，是卖货流程</h2>
+      <p>选品只占其中一步，不用在这里无限打磨。</p>
     </div>
     <div class="grid">
       <div class="card">
-        <div class="num">01 / 范围</div>
-        <h3>3 个方向 → 9 个候选</h3>
-        <p>先定人群/场景/供应链优势，每个方向 3 个具体产品。不要一上来就看大类目。</p>
+        <div class="num">01 / 流程</div>
+        <h3>7 步，从开店到第一单</h3>
+        <p>每一步都有产出物和检查表；开店、上架、发布、首单、复盘才是大头。</p>
       </div>
       <div class="card">
-        <div class="num">02 / 门槛</div>
-        <h3>6 个门槛，只留 A/B</h3>
-        <p>需求、竞争、利润、3 秒差异、供应链、合规。任何一个不过，直接淘汰。</p>
+        <div class="num">02 / 选品</div>
+        <h3>3 → 9 → 6，只留 A/B</h3>
+        <p>3 个方向、9 个候选、6 个门槛。过了就进打样，不过就换，不恋战。</p>
       </div>
       <div class="card">
-        <div class="num">03 / 验证</div>
-        <h3>7 天测款，用数据说话</h3>
-        <p>100 访客 / 10 单 / 退货 ≤10% / 单均毛利 ≥¥15。不达标先改，不急着换品。</p>
+        <div class="num">03 / 执行</div>
+        <h3>AI 可执行 Skill</h3>
+        <p>把踩过的坑写进 Skill：React state、图片删除、SKU、材质、运费、地址、首单代发。</p>
       </div>
     </div>
   </section>
@@ -206,13 +209,13 @@
   <section>
     <div class="section-head">
       <h2>从 0 到第一单：7 步</h2>
-      <p>每一步都有产出物和检查表。</p>
+      <p>照着做，不靠“感觉”。</p>
     </div>
     <div class="steps">
       <div class="step"><div class="idx">00</div><div><h3>准备</h3><p>预算、时间、3 个问题：我懂谁、能触达谁、解决什么问题。</p></div></div>
       <div class="step"><div class="idx">01</div><div><h3>开店</h3><p>实名/人脸/保证金（本人），店名、地址、运费、客服。</p></div></div>
-      <div class="step"><div class="idx">02</div><div><h3>选品</h3><p>3 方向 → 9 候选 → 6 门槛；只给 A/B 打样。</p></div></div>
-      <div class="step"><div class="idx">03</div><div><h3>供应商 + 打样</h3><p>1688 问 3 家、买 2 家样品；样品不过，不上架。</p></div></div>
+      <div class="step"><div class="idx">02</div><div><h3>选品 <span class="tag">只是第 2 步</span></h3><p>3 方向 → 9 候选 → 6 门槛；只给 A/B 打样。</p></div></div>
+      <div class="step"><div class="idx">03</div><div><h3>供应商 + 打样</h3><p>1688 问 3 家、买 2 份样品；样品不过，不上架。</p></div></div>
       <div class="step"><div class="idx">04</div><div><h3>上架</h3><p>标题、5 图、详情 8 块、价格/库存/运费/退货地址。</p></div></div>
       <div class="step"><div class="idx">05</div><div><h3>发布</h3><p>手机端预览；发布后自检搜索、SKU、运费、详情、链接。</p></div></div>
       <div class="step"><div class="idx">06</div><div><h3>首单履约</h3><p>1688 同款下单、无痕发货、24h 回填单号、记录成本。</p></div></div>
@@ -222,22 +225,33 @@
 
   <section>
     <div class="section-head">
+      <h2>选品模块（本地工具）</h2>
+      <p>手动打分，不调用 AI，不需要 Key。</p>
+    </div>
+    <div class="shot">
+      <img src="assets/ops.png" alt="选品作战台界面截图：候选池、评分、利润、测款与复盘" />
+    </div>
+    <p class="meta">候选、竞品价、成本由你手动填；数据只存浏览器 localStorage。它不是自动生成选品的 AI。</p>
+  </section>
+
+  <section>
+    <div class="section-head">
       <h2>仓库里有什么</h2>
-      <p>全部本地、无后端、无追踪。</p>
+      <p>文档 + Skill + 本地工具，全部无后端。</p>
     </div>
     <div class="repo-grid">
       <div class="link-list">
-        <a class="link-item" href="ops.html">选品作战台 <span>本地工具演示</span></a>
-        <a class="link-item" href="https://github.com/ybai111/selection-os/blob/main/full-playbook.md">完整 7 步流程 <span>full-playbook.md</span></a>
+        <a class="link-item" href="https://github.com/ybai111/selection-os/blob/main/full-playbook.md">完整 7 步 SOP <span>full-playbook.md</span></a>
+        <a class="link-item" href="https://github.com/ybai111/selection-os/blob/main/skill/SKILL.md">执行 Skill <span>skill/SKILL.md</span></a>
         <a class="link-item" href="https://github.com/ybai111/selection-os/blob/main/selection-playbook.md">选品方法 <span>selection-playbook.md</span></a>
         <a class="link-item" href="https://github.com/ybai111/selection-os/blob/main/templates/launch-checklist.md">上架/首单/复盘检查表 <span>launch-checklist.md</span></a>
+        <a class="link-item" href="ops.html">选品工具演示 <span>本地工具 · 无 AI</span></a>
         <a class="link-item" href="https://github.com/ybai111/selection-os">GitHub 仓库 <span>源码 / Issue / PR</span></a>
       </div>
       <div class="note">
-        <p><b>工具是什么：</b>手动候选池/评分/利润/测款记录，不调用 AI、不需要 Key、不会自动生成选品；候选和数据由你填写。</p>
         <p><b>适合谁：</b>淘宝/拼多多个人店、0-1 新手、实物、1 件代发、低库存、不投大推广。</p>
+        <p><b>工具是什么：</b>手动候选池/评分/利润/测款记录，不调用 AI、不需要 Key、不会自动生成选品。</p>
         <p><b>不做什么：</b>不承诺爆款；不接平台 API；不自动发布/下单/退款；不覆盖跨境、AI 玩具、电子产品的 FCC/CE/CPSIA/COPPA 等认证。</p>
-        <p><b>数据：</b>示例供应商/商品均为脱敏示例；平台规则和价格会变，执行前重新核验。</p>
       </div>
     </div>
   </section>
@@ -246,7 +260,7 @@
 
 <footer>
   <div class="wrap">
-    <span>Selection OS · 选品作战台 · 2026</span>
+    <span>Selection OS · 从 0 到出单的卖货 SOP · 2026</span>
     <span>代码 MIT · 文档 CC BY-NC 4.0</span>
   </div>
 </footer>
