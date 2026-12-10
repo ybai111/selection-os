@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>选品作战台</title>
+<style>
+  :root {
+    --bg: #f3efe6;
+    --paper: #fffdf8;
+    --ink: #1d2a2b;
+    --muted: #6d7778;
+    --line: #e3dacb;
+    --green: #12312d;
+    --teal: #0f766e;
+    --amber: #b26a18;
+    --red: #b23b3b;
+    --good: #1f6b3e;
+    --radius: 15px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  h1, h2, h3, .serif { font-family: Georgia, "Songti SC", "Noto Serif SC", serif; }
+  .site-header {
+    background: var(--green); color: #f7f3ea; padding: 12px 0;
+    position: sticky; top: 0; z-index: 40;
+    box-shadow: 0 4px 20px rgba(0,0,0,.14);
+  }
+  .header-inner {
+    max-width: 1440px; margin: 0 auto; padding: 0 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: linear-gradient(135deg, #cf8a2f, #a65a12);
+    display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
+    font-family: Georgia, serif;
+  }
+  .brand-title { font-weight: 800; font-size: 15px; letter-spacing: .3px; }
+  .brand-sub { font-size: 9.5px; color: #b9c7c2; letter-spacing: 1.6px; text-transform: uppercase; }
+  .header-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    border: 0; border-radius: 9px; padding: 9px 13px;
+    font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+    transition: .15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn.primary { background: #f7f3ea; color: var(--green); }
+  .btn.primary:hover { background: #fff; }
+  .btn.amber { background: var(--amber); color: #fff; }
+  .btn.amber:hover { background: #985411; }
+  .btn.ghost { background: transparent; color: #d7e2de; border: 1px solid rgba(255,255,255,.22); }
+  .btn.ghost:hover { border-color: rgba(255,255,255,.55); }
+  .btn.small { padding: 6px 9px; font-size: 10.5px; border-radius: 7px; }
+  .btn.danger { background: #fbeaea; color: var(--red); }
+  .btn.plain { background: #f2eee5; color: var(--ink); }
+
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 16px 18px 50px; }
+  .dash {
+    display: grid; grid-template-columns: 1.2fr .8fr; gap: 12px; margin-bottom: 14px;
+  }
+  .status-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .status-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; cursor: pointer; transition: .15s;
+  }
+  .status-card:hover { border-color: #c6b79e; }
+  .status-card.active { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,118,110,.08); }
+  .status-card b { display: block; font-size: 20px; line-height: 1.1; }
+  .status-card span { font-size: 10px; color: var(--muted); }
+  .next-box {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .next-box h3 { margin: 0 0 5px; font-size: 12px; letter-spacing: .3px; }
+  .next-box ul { margin: 0; padding-left: 16px; font-size: 11px; color: #4c5a5b; }
+  .next-box li { margin: 2px 0; }
+  .next-box li b { color: var(--ink); }
+
+  .layout { display: grid; grid-template-columns: 340px minmax(0,1fr); gap: 12px; align-items: start; }
+  .sidebar {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px; position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: auto;
+  }
+  .sidebar-top { display: flex; gap: 7px; margin-bottom: 8px; }
+  .search {
+    flex: 1; border: 1px solid #d9cebd; background: #fffaf2; border-radius: 8px;
+    padding: 8px 10px; font-size: 12px; font-family: inherit; outline: none;
+  }
+  .search:focus { border-color: var(--teal); }
+  .filters { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+  .filter {
+    border: 1px solid #ded4c4; background: #fffaf2; border-radius: 999px;
+    padding: 4px 8px; font-size: 10px; cursor: pointer; font-family: inherit; color: var(--muted);
+  }
+  .filter.active { border-color: var(--teal); color: var(--teal); background: #f1faf8; font-weight: 800; }
+  .cand-list { display: flex; flex-direction: column; gap: 6px; }
+  .cand {
+    border: 1px solid #e5dccd; border-radius: 10px; padding: 9px 10px;
+    cursor: pointer; background: #fffdf9; transition: .15s;
+  }
+  .cand:hover { border-color: #c6b79e; background: #fffaf2; }
+  .cand.active { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(15,118,110,.08); }
+  .cand-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .cand b { font-size: 12px; line-height: 1.35; display: block; }
+  .cand .meta { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+  .score-pill {
+    min-width: 34px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+    font-size: 13px; font-weight: 900; background: #eef2f1; color: var(--ink); flex: 0 0 auto;
+  }
+  .score-pill.A { background: #e8f5ec; color: #1f6b3e; }
+  .score-pill.B { background: #e6f4f1; color: #0f766e; }
+  .score-pill.C { background: #fdf3e3; color: #a65a12; }
+  .score-pill.D { background: #fbeaea; color: #b23b3b; }
+  .cand-foot { display: flex; justify-content: space-between; gap: 6px; margin-top: 5px; font-size: 9.5px; color: var(--muted); }
+  .status-tag { padding: 1px 6px; border-radius: 5px; background: #eef2f1; color: #3b4a4c; font-weight: 800; font-size: 9px; }
+
+  .detail {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; min-height: 300px;
+  }
+  .empty { padding: 48px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+  .detail-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 10px; }
+  .detail-head h2 { margin: 0; font-size: 20px; line-height: 1.3; }
+  .detail-head .sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .detail-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .summary {
+    background: #faf6ef; border: 1px solid #e9dfd0; border-radius: 12px;
+    padding: 12px; margin-bottom: 12px;
+  }
+  .summary-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .summary-score { display: flex; align-items: baseline; gap: 7px; }
+  .summary-score b { font-size: 34px; line-height: 1; letter-spacing: -1.5px; }
+  .summary-score span { font-size: 11px; color: var(--muted); }
+  .summary-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; margin-top: 10px; }
+  .summary-metrics div { background: #fffdf8; border: 1px solid #ece4d6; border-radius: 8px; padding: 7px 8px; }
+  .summary-metrics span { display: block; font-size: 9.5px; color: var(--muted); }
+  .summary-metrics b { font-size: 12px; }
+  .warnings { margin-top: 9px; font-size: 11px; color: var(--red); background: #fdf2f2; border: 1px solid #f0d4d4; border-radius: 8px; padding: 8px 9px; }
+  .warnings.ok { color: var(--good); background: #f1f8f3; border-color: #cfe8d6; }
+  .warnings ul { margin: 3px 0 0; padding-left: 15px; }
+
+  details.section { border-top: 1px solid #eee5d8; padding: 10px 0; }
+  details.section:first-of-type { border-top: 0; }
+  details.section summary { cursor: pointer; font-weight: 800; font-size: 12.5px; padding: 2px 0; }
+  .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 8px; }
+  .field { display: flex; flex-direction: column; gap: 3px; font-size: 9.5px; color: var(--muted); font-weight: 700; }
+  .field input, .field select, .field textarea {
+    width: 100%; border: 1px solid #ded5c6; background: #fffdf9; border-radius: 7px;
+    padding: 7px 8px; font-size: 11.5px; color: var(--ink); font-family: inherit; outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(15,118,110,.08); }
+  .field textarea { min-height: 54px; resize: vertical; }
+  .field.wide { grid-column: span 3; }
+  .test-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 6px; margin-top: 8px; }
+  .test-result { margin-top: 8px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; }
+  .test-result div { background: #faf6ef; border: 1px solid #ece4d6; border-radius: 7px; padding: 7px; }
+  .test-result span { display: block; font-size: 9px; color: var(--muted); }
+  .test-result b { font-size: 11.5px; }
+  .diagnosis { margin-top: 8px; font-size: 11px; padding: 8px 9px; border-radius: 8px; background: #fff8e8; border: 1px solid #f0ddb8; color: #7a4b11; }
+  .diagnosis.good { background: #f1f8f3; border-color: #cfe8d6; color: #24563a; }
+  .diagnosis.bad { background: #fdf2f2; border-color: #f0d4d4; color: #8f2f2f; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    background: var(--green); color: #fff; padding: 9px 14px; border-radius: 9px;
+    font-size: 11.5px; box-shadow: 0 10px 24px rgba(0,0,0,.2); z-index: 100; max-width: calc(100vw - 30px);
+  }
+  .footer { text-align: center; font-size: 10px; color: #8a9497; margin-top: 16px; }
+
+  @media (max-width: 1050px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .dash { grid-template-columns: 1fr; }
+    .status-cards { grid-template-columns: repeat(5, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .wrap { padding: 12px 10px 40px; }
+    .form-grid, .test-grid, .summary-metrics, .test-result { grid-template-columns: 1fr 1fr; }
+    .field.wide { grid-column: span 2; }
+    .status-cards { grid-template-columns: repeat(2, 1fr); }
+    .header-actions .btn span { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">拾</div>
+      <div>
+        <div class="brand-title">选品作战台</div>
+        <div class="brand-sub">Internal use · selection → sample → test → review</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn primary" id="newBtn">＋ 新增候选</button>
+      <button class="btn ghost" id="exportBtn">导出 JSON</button>
+      <button class="btn ghost" id="importBtn">导入 JSON</button>
+      <button class="btn ghost" id="seedBtn">载入示例</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="dash">
+    <div class="status-cards" id="statusCards"></div>
+    <div class="next-box">
+      <h3>今日下一步</h3>
+      <ul id="nextList"></ul>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <input class="search" id="search" placeholder="搜索候选 / 类目 / 供应商" />
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="cand-list" id="candList"></div>
+    </aside>
+    <section class="detail" id="detail"></section>
+  </div>
+
+  <div class="footer">本地工具：数据只存浏览器 localStorage；换电脑/清缓存会丢，重要数据请导出 JSON。</div>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="fileInput" accept="application/json" hidden />
+
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const KEY = "shinuan_ops_candidates_v1";
+  const STATUSES = ["待调研","已评分","打样中","测款中","通过","淘汰"];
+  let candidates = [];
+  let activeId = null;
+  let filterStatus = "全部";
+  let search = "";
+
+  const FIELDS = [
+    "name","platform","category","audience","scene","keyword","difference",
+    "search","trend","cvr","listings","brandShare","reviewBar","marketPrice","priceBand","priceGap",
+    "price","cost","shipping","packaging","platformFee","paymentFee","returnRate","returnLoss","adRate","targetNet",
+    "weight","formFactor","skuCount","sizing","repurchase","gift","demoScore","imageScore","supplyScore","moq","leadTime","compliance","cert",
+    "supplier","supplierUrl","sampleStatus","sampleNotes",
+    "status","notes",
+    "testImpressions","testClicks","testAtc","testOrders","testReturns","testAdSpend","testDecision"
+  ];
+
+  function num(v, f = 0) { const n = Number(v); return Number.isFinite(n) ? n : f; }
+  function money(v) { return "¥" + (Number.isFinite(v) ? v.toFixed(2) : "0.00"); }
+  function pct(v) { return (Number.isFinite(v) ? (v * 100).toFixed(1) : "0.0") + "%"; }
+  function uid() { return "c" + Date.now() + Math.random().toString(16).slice(2, 6); }
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.hidden = true; }, 2200);
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(candidates)); } catch (e) {}
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) candidates = JSON.parse(raw);
+    } catch (e) { candidates = []; }
+    if (!candidates.length) seed(false);
+  }
+
+  function seed(show = true) {
+    const a = {
+      id: uid(), createdAt: Date.now(), updatedAt: Date.now(),
+      name: "95%棉中筒袜女 3双装", platform: "淘宝", category: "袜子 / 中筒袜",
+      audience: "18–35 岁女性", scene: "秋冬日常、通勤、怕脚冷", keyword: "中筒袜女 95%棉 无骨缝头",
+      difference: "95%棉 + 无骨缝头（但主图看不出来）",
+      search: 30000, trend: "平稳", cvr: 2, listings: 20000, brandShare: 65, reviewBar: 5000,
+      marketPrice: 24.9, priceBand: "高于主流", priceGap: "没有",
+      price: 29.9, cost: 13.77, shipping: 4.5, packaging: 0.5,
+      platformFee: 0, paymentFee: 0.6, returnRate: 5, returnLoss: 50, adRate: 0, targetNet: 20,
+      weight: 105, formFactor: "普通", skuCount: 4, sizing: "无", repurchase: "中频", gift: "弱",
+      demoScore: 1, imageScore: 2, supplyScore: 4, moq: 1, leadTime: "48h", compliance: "低",
+      cert: "示例检测报告", supplier: "示例供应商 A", supplierUrl: "",
+      sampleStatus: "已上架", sampleNotes: "价格高于主流、主图弱、0 评价，跑不动。",
+      status: "淘汰", notes: "教训：无差异 + 红海 + 高价格。",
+      testImpressions: 0, testClicks: 0, testAtc: 0, testOrders: 0, testReturns: 0, testAdSpend: 0, testDecision: "停"
+    };
+    const b = {
+      id: uid(), createdAt: Date.now(), updatedAt: Date.now(),
+      name: "猫咪嗅闻垫 可机洗", platform: "小红书", category: "宠物 / 丰容玩具",
+      audience: "养猫、猫吃饭太快/拆家/上班族", scene: "上班 8 小时、猫无聊/拆家/吃太快", keyword: "猫咪嗅闻垫 慢食 可机洗",
+      difference: "可机洗 + 防滑底 + 难度可调",
+      search: 8000, trend: "上升", cvr: 3, listings: 3000, brandShare: 35, reviewBar: 800,
+      marketPrice: 49.9, priceBand: "主流", priceGap: "有",
+      price: 59.9, cost: 21, shipping: 4.5, packaging: 2.5,
+      platformFee: 0, paymentFee: 0.6, returnRate: 5, returnLoss: 50, adRate: 0, targetNet: 20,
+      weight: 220, formFactor: "普通", skuCount: 3, sizing: "无", repurchase: "中频", gift: "中",
+      demoScore: 5, imageScore: 4, supplyScore: 4, moq: 1, leadTime: "48h", compliance: "低",
+      cert: "需确认材质/胶水", supplier: "示例供应商 B", supplierUrl: "",
+      sampleStatus: "待拿样", sampleNotes: "先买 2 家：示例 A ¥21 / 示例 B ¥38.5；闻气味/机洗/防滑。",
+      status: "已评分", notes: "先打样，不压货；首月 ¥49.9 测内容。",
+      testImpressions: 0, testClicks: 0, testAtc: 0, testOrders: 0, testReturns: 0, testAdSpend: 0, testDecision: ""
+    };
+    const c = {
+      id: uid(), createdAt: Date.now(), updatedAt: Date.now(),
+      name: "中老年保暖护膝 加厚", platform: "淘宝", category: "护膝 / 保暖",
+      audience: "45–65 岁父母/长辈", scene: "膝盖怕冷、上下楼、骑车", keyword: "保暖护膝 中老年",
+      difference: "松口不勒 + 加厚 + 防滑（不做医疗宣称）",
+      search: 20000, trend: "平稳", cvr: 2, listings: 30000, brandShare: 70, reviewBar: 10000,
+      marketPrice: 29.9, priceBand: "高于主流", priceGap: "没有",
+      price: 49.9, cost: 18, shipping: 4.5, packaging: 2,
+      platformFee: 0, paymentFee: 0.6, returnRate: 8, returnLoss: 50, adRate: 0, targetNet: 20,
+      weight: 180, formFactor: "普通", skuCount: 3, sizing: "少量", repurchase: "低频", gift: "强",
+      demoScore: 4, imageScore: 3, supplyScore: 5, moq: 1, leadTime: "48h", compliance: "中",
+      cert: "需确认检测报告/禁用词", supplier: "待找（1688 护膝）", supplierUrl: "",
+      sampleStatus: "待拿样", sampleNotes: "先找 3 家：珠峰/睿智/倍添力；确认松紧/防滑/起球/味道。",
+      status: "待调研", notes: "先补 3 个竞品 + 3 家供应商；不要写老寒腿/风湿/治疗。",
+      testImpressions: 0, testClicks: 0, testAtc: 0, testOrders: 0, testReturns: 0, testAdSpend: 0, testDecision: ""
+    };
+    candidates = [b, c, a];
+    save();
+    if (show) { activeId = b.id; renderAll(); toast("已载入示例：猫咪嗅闻垫（A）+ 护膝（待调研）+ 女袜（淘汰）"); }
+  }
+
+  function calcMetrics(c) {
+    const price = num(c.price), fixed = num(c.cost) + num(c.shipping) + num(c.packaging);
+    const feeRate = (num(c.platformFee) + num(c.paymentFee)) / 100;
+    const adRate = num(c.adRate) / 100;
+    const returnLossRate = (num(c.returnRate) / 100) * (num(c.returnLoss) / 100);
+    const fees = price * feeRate, ad = price * adRate, returnLoss = price * returnLossRate;
+    const gross = price - fixed - fees;
+    const net = gross - ad - returnLoss;
+    const grossMargin = price > 0 ? gross / price : 0;
+    const netMargin = price > 0 ? net / price : 0;
+    const denom = 1 - feeRate - adRate - returnLossRate;
+    const breakEven = denom > 0 ? fixed / denom : Infinity;
+    const targetDenom = denom - num(c.targetNet) / 100;
+    const targetPrice = targetDenom > 0 ? fixed / targetDenom : Infinity;
+    const maxCPA = gross - price * (num(c.targetNet) / 100);
+    return { price, fixed, fees, gross, net, grossMargin, netMargin, breakEven, targetPrice, maxCPA, returnLoss };
+  }
+
+  function demandScore(c) {
+    let d = 0;
+    if (c.search >= 20000) d += 10; else if (c.search >= 5000) d += 8; else if (c.search >= 1000) d += 5; else d += 2;
+    if (c.trend === "上升") d += 4; else if (c.trend === "平稳") d += 2;
+    if (c.cvr >= 5) d += 4; else if (c.cvr >= 3) d += 3; else if (c.cvr >= 1) d += 1;
+    if (c.season === "peak" || c.season === "evergreen") d += 2; else if (c.season === "shoulder") d += 1;
+    return Math.min(20, d);
+  }
+  function competitionScore(c) {
+    const ratio = c.listings > 0 ? c.search / c.listings : 0;
+    let x = 0;
+    if (ratio >= 1) x += 7; else if (ratio >= 0.5) x += 5; else if (ratio >= 0.2) x += 3; else if (ratio >= 0.1) x += 1;
+    if (c.brandShare < 30) x += 6; else if (c.brandShare < 50) x += 5; else if (c.brandShare <= 70) x += 3;
+    if (c.reviewBar < 500) x += 4; else if (c.reviewBar <= 5000) x += 2;
+    const mp = num(c.marketPrice);
+    const pr = mp > 0 ? c.price / mp : 1;
+    if (pr <= 1.1) x += 2; else if (pr <= 1.3) x += 1;
+    if (c.priceGap === "有") x += 1;
+    return Math.min(20, x);
+  }
+  function marginScore(c, m) {
+    let x = 0;
+    const gm = m.grossMargin * 100;
+    if (gm >= 60) x += 12; else if (gm >= 50) x += 10; else if (gm >= 40) x += 6; else if (gm >= 30) x += 3;
+    if (m.gross >= 50) x += 8; else if (m.gross >= 30) x += 6; else if (m.gross >= 20) x += 4; else if (m.gross >= 10) x += 1;
+    return Math.min(20, x);
+  }
+  function diffScore(c) { return Math.min(15, num(c.demoScore) * 2 + num(c.imageScore)); }
+  function supplyScore(c) {
+    let x = 0;
+    if (c.moq <= 1) x += 3; else if (c.moq <= 10) x += 2; else if (c.moq <= 50) x += 1;
+    if (c.leadTime === "≤24h") x += 3; else if (c.leadTime === "48h") x += 2; else if (c.leadTime === "72h") x += 1;
+    x += (num(c.supplyScore) / 5) * 4;
+    return Math.min(10, x);
+  }
+  function complianceScore(c) { return c.compliance === "低" ? 10 : c.compliance === "中" ? 4 : 0; }
+  function opsScore(c) {
+    let x = 0;
+    if (c.weight < 200) x += 2; else if (c.weight <= 500) x += 1.5; else if (c.weight <= 1000) x += 0.5;
+    if (c.formFactor === "普通") x += 1; else if (c.formFactor === "带电") x += 0; else x += 0.3;
+    if (c.skuCount <= 3) x += 1; else if (c.skuCount <= 10) x += 0.5;
+    if (c.sizing === "无") x += 1; else if (c.sizing === "少量") x += 0.5;
+    return Math.min(5, x);
+  }
+
+  function score(c, m) {
+    const parts = {
+      demand: demandScore(c), competition: competitionScore(c), margin: marginScore(c, m),
+      diff: diffScore(c), supply: supplyScore(c), compliance: complianceScore(c), ops: opsScore(c)
+    };
+    let total = Object.values(parts).reduce((a, b) => a + b, 0);
+    const warnings = [];
+    let cap = 100;
+    if (c.compliance === "高") { cap = Math.min(cap, 39); warnings.push("合规高风险：一票否决。"); }
+    else if (c.compliance === "中") warnings.push("合规中等：避免医疗/功效宣称，先确认资质/检测。");
+    if (m.grossMargin < 0.2 || m.gross < 8) { cap = Math.min(cap, 45); warnings.push(`毛利过低：单均毛利 ${money(m.gross)}、毛利率 ${pct(m.grossMargin)}。`); }
+    if (c.brandShare > 70 && c.priceBand === "高于主流" && c.priceGap !== "有") { cap = Math.min(cap, 55); warnings.push("品牌/商城占比 >70%，高价且无价格带空隙。"); }
+    if (num(c.marketPrice) > 0 && c.price > num(c.marketPrice) * 1.3 && c.priceGap !== "有") { cap = Math.min(cap, 55); warnings.push("价格高于同规格主流价 30% 且无差异。"); }
+    if (c.returnRate > 15) { cap = Math.min(cap, 60); warnings.push("退货率 >15%，退货成本会吃掉利润。"); }
+    if (c.weight > 1000) { cap = Math.min(cap, 65); warnings.push("重量 >1kg，快递/退货成本高。"); }
+    if (c.formFactor === "带电" && !/3C|认证|质检/i.test(c.cert || "")) { cap = Math.min(cap, 60); warnings.push("带电产品缺少 3C/质检。"); }
+    if (c.formFactor === "易碎" || c.formFactor === "液体") { cap = Math.min(cap, 65); warnings.push("易碎/液体，运输/退货风险高。"); }
+    if (c.moq > 50) { cap = Math.min(cap, 60); warnings.push("起订量 >50，压货风险高。"); }
+    if (c.leadTime === ">72h") { cap = Math.min(cap, 55); warnings.push("发货 >72h，不符合 48h 服务。"); }
+    if (m.gross < 15 && m.gross >= 8) { total -= 5; warnings.push(`单均毛利 ${money(m.gross)} < ¥15：抗风险偏弱。`); }
+    if (m.grossMargin < 0.3 && m.grossMargin >= 0.2) { total -= 3; warnings.push(`毛利率 ${pct(m.grossMargin)} < 30%：价格战空间小。`); }
+    total = Math.max(0, Math.min(total, cap));
+    total = Math.round(total);
+    const grade = total >= 75 ? "A" : total >= 60 ? "B" : total >= 45 ? "C" : "D";
+    return { total, grade, parts, warnings };
+  }
+
+  function testMetrics(c) {
+    const impressions = num(c.testImpressions), clicks = num(c.testClicks), atc = num(c.testAtc), orders = num(c.testOrders), returns = num(c.testReturns), adSpend = num(c.testAdSpend);
+    const ctr = impressions > 0 ? clicks / impressions : 0;
+    const atcRate = clicks > 0 ? atc / clicks : 0;
+    const cvr = clicks > 0 ? orders / clicks : 0;
+    const returnRate = orders > 0 ? returns / orders : 0;
+    const revenue = orders * num(c.price);
+    const roi = adSpend > 0 ? revenue / adSpend : 0;
+    let diagnosis = "";
+    let kind = "";
+    if (impressions > 0 && ctr < 0.02) { diagnosis = "点击率 <2%：先改主图/视频前 3 秒，不要换品。"; kind = "bad"; }
+    else if (clicks > 0 && atcRate < 0.08) { diagnosis = "加购率 <8%：先改价格/卖点/详情/信任，不要换品。"; kind = "bad"; }
+    else if (clicks > 0 && cvr < 0.015) { diagnosis = "转化率 <1.5%：先改运费/发货/支付/客服，或看竞品对比。"; kind = "bad"; }
+    else if (orders > 0 && returnRate > 0.1) { diagnosis = "退货率 >10%：问题在质量/尺寸/预期；先改详情/质检。"; kind = "bad"; }
+    else if (orders > 0) { diagnosis = "数据过线：可以加码/提价/扩组合；继续看退货和复购。"; kind = "good"; }
+    else { diagnosis = "还没数据：先跑 7 天，1 个品/1 个人群/1 个渠道。"; kind = ""; }
+    return { ctr, atcRate, cvr, returnRate, revenue, roi, diagnosis, kind };
+  }
+
+  function nextAction(c) {
+    const m = calcMetrics(c), sc = score(c, m);
+    if (c.status === "待调研") return "补 3 个竞品 + 3 家 1688 供应商";
+    if (c.status === "已评分") return sc.grade === "A" || sc.grade === "B" ? "买 1–3 件样品" : "先优化或淘汰";
+    if (c.status === "打样中") return "记录样品：气味/做工/机洗/包装";
+    if (c.status === "测款中") return "7 天数据：CTR/加购/转化/退货";
+    if (c.status === "通过") return "加码/扩品/提价";
+    if (c.status === "淘汰") return "复盘：价格/内容/产品/供应链";
+    return "补数据";
+  }
+
+  function statusCounts() {
+    const counts = { "全部": candidates.length };
+    STATUSES.forEach(s => counts[s] = 0);
+    candidates.forEach(c => { if (counts[c.status] !== undefined) counts[c.status]++; });
+    return counts;
+  }
+
+  function renderStatusCards() {
+    const counts = statusCounts();
+    $("statusCards").innerHTML = ["全部", ...STATUSES].map(s =>
+      `<div class="status-card ${filterStatus === s ? "active" : ""}" data-filter="${s}"><b>${counts[s] || 0}</b><span>${s}</span></div>`
+    ).join("");
+    document.querySelectorAll("[data-filter]").forEach(el => {
+      el.addEventListener("click", () => {
+        filterStatus = el.dataset.filter;
+        ensureActiveVisible();
+        renderStatusCards();
+        renderList();
+        renderDetail();
+      });
+    });
+  }
+
+  function renderNext() {
+    const list = candidates
+      .filter(c => c.status !== "淘汰" && c.status !== "通过")
+      .map(c => ({ c, action: nextAction(c) }))
+      .slice(0, 4);
+    if (!list.length) { $("nextList").innerHTML = "<li>暂无待办；新增候选或复盘淘汰品。</li>"; return; }
+    $("nextList").innerHTML = list.map(x => `<li><b>${escapeHtml(x.c.name)}</b>：${x.action}</li>`).join("");
+  }
+
+  function filtered() {
+    return candidates.filter(c => {
+      if (filterStatus !== "全部" && c.status !== filterStatus) return false;
+      if (search) {
+        const s = (c.name + " " + c.category + " " + c.supplier + " " + c.difference).toLowerCase();
+        if (!s.includes(search.toLowerCase())) return false;
+      }
+      return true;
+    });
+  }
+
+  function ensureActiveVisible() {
+    const list = filtered();
+    if (!list.some(c => c.id === activeId)) activeId = list[0]?.id || null;
+  }
+
+  function renderList() {
+    const list = filtered();
+    if (!list.length) { $("candList").innerHTML = `<div class="empty" style="padding:20px 6px;font-size:11px">没有匹配的候选。</div>`; return; }
+    $("candList").innerHTML = list.map(c => {
+      const m = calcMetrics(c), sc = score(c, m);
+      return `<div class="cand ${c.id === activeId ? "active" : ""}" data-id="${c.id}">
+        <div class="cand-top"><div><b>${escapeHtml(c.name)}</b><div class="meta">${escapeHtml(c.platform || "—")} · ${escapeHtml(c.category || "—")}</div></div><div class="score-pill ${sc.grade}">${sc.grade}${sc.total}</div></div>
+        <div class="cand-foot"><span class="status-tag">${c.status || "待调研"}</span><span>毛利 ${money(m.gross)} · 净利 ${money(m.net)}</span></div>
+      </div>`;
+    }).join("");
+    document.querySelectorAll(".cand").forEach(el => el.addEventListener("click", () => { activeId = el.dataset.id; renderAll(); }));
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function field(label, key, type = "text", opts = null, wide = false) {
+    const c = active();
+    let input = "";
+    if (type === "select") {
+      input = `<select data-field="${key}">${opts.map(o => `<option ${String(c[key]) === String(o) ? "selected" : ""}>${o}</option>`).join("")}</select>`;
+    } else if (type === "textarea") {
+      input = `<textarea data-field="${key}">${escapeHtml(c[key] || "")}</textarea>`;
+    } else {
+      input = `<input data-field="${key}" type="${type}" value="${c[key] ?? ""}" ${type === "number" ? 'step="0.1"' : ""} />`;
+    }
+    return `<label class="field ${wide ? "wide" : ""}">${label}${input}</label>`;
+  }
+
+  function active() { return candidates.find(c => c.id === activeId); }
+
+  function renderDetail() {
+    const c = active();
+    if (!c) { $("detail").innerHTML = `<div class="empty">← 从左边选一个候选，或点“新增候选”。<br><br>建议先填：你是谁、卖什么、3 秒差异、价格/成本。</div>`; return; }
+    const m = calcMetrics(c), sc = score(c, m), tm = testMetrics(c);
+    const warn = sc.warnings.length
+      ? `<div class="warnings"><b>红线/提醒</b><ul>${sc.warnings.map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul></div>`
+      : `<div class="warnings ok">暂无硬性红线。</div>`;
+    const statusOptions = STATUSES.map(s => `<option ${c.status === s ? "selected" : ""}>${s}</option>`).join("");
+
+    $("detail").innerHTML = `
+      <div class="detail-head">
+        <div><h2>${escapeHtml(c.name || "未命名候选")}</h2><div class="sub">${escapeHtml(c.platform || "—")} · ${escapeHtml(c.category || "—")} · 更新 ${new Date(c.updatedAt || Date.now()).toLocaleString()}</div></div>
+        <div class="detail-actions">
+          <select data-field="status" style="border:1px solid #ded5c6;border-radius:7px;padding:7px 8px;font-size:11px;background:#fffdf9;font-family:inherit">${statusOptions}</select>
+          <button class="btn plain small" data-dup="${c.id}">复制</button>
+          <button class="btn danger small" data-del="${c.id}">删除</button>
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="summary-top">
+          <div class="summary-score"><b>${sc.total}</b><span>/100 · ${sc.grade} · ${gradeText(sc.grade)}</span></div>
+          <div style="font-size:11px;color:#6d7778;max-width:420px">${escapeHtml(nextAction(c))}</div>
+        </div>
+        <div class="summary-metrics">
+          <div><span>毛利率</span><b>${pct(m.grossMargin)}</b></div>
+          <div><span>单均毛利</span><b>${money(m.gross)}</b></div>
+          <div><span>单均净利</span><b>${money(m.net)}</b></div>
+          <div><span>最大 CPA</span><b>${m.maxCPA > 0 ? money(m.maxCPA) : "—"}</b></div>
+          <div><span>保本售价</span><b>${Number.isFinite(m.breakEven) ? money(m.breakEven) : "—"}</b></div>
+          <div><span>目标售价</span><b>${Number.isFinite(m.targetPrice) ? money(m.targetPrice) : "—"}</b></div>
+          <div><span>固定成本</span><b>${money(m.fixed)}</b></div>
+          <div><span>退货损耗</span><b>${money(m.returnLoss)}</b></div>
+        </div>
+        ${warn}
+      </div>
+
+      <details class="section" open>
+        <summary>1. 定位与差异</summary>
+        <div class="form-grid">
+          ${field("商品名","name","text",null,true)}
+          ${field("平台","platform","select",["淘宝","小红书","抖音","TikTok Shop","Etsy","Amazon","Shopify","没想好"])}
+          ${field("类目","category")}
+          ${field("目标人群","audience")}
+          ${field("核心场景/痛点","scene")}
+          ${field("核心关键词","keyword")}
+          ${field("一句话差异（3 秒能说清）","difference","text",null,true)}
+          ${field("内容可演示性 1–5","demoScore","number")}
+          ${field("主图差异化 1–5","imageScore","number")}
+          ${field("礼品属性","gift","select",["强","中","弱"])}
+        </div>
+      </details>
+
+      <details class="section">
+        <summary>2. 市场</summary>
+        <div class="form-grid">
+          ${field("月搜索人气","search","number")}
+          ${field("趋势","trend","select",["上升","平稳","下降"])}
+          ${field("预估转化率 %","cvr","number")}
+          ${field("在线商品数","listings","number")}
+          ${field("品牌/商城占比 %","brandShare","number")}
+          ${field("头部评价门槛","reviewBar","number")}
+          ${field("同规格主流到手价","marketPrice","number")}
+          ${field("价格带位置","priceBand","select",["低于主流","主流","高于主流"])}
+          ${field("是否有价格带空隙","priceGap","select",["有","没有","不确定"])}
+        </div>
+      </details>
+
+      <details class="section">
+        <summary>3. 成本与定价</summary>
+        <div class="form-grid">
+          ${field("售价 ¥","price","number")}
+          ${field("采购成本 ¥","cost","number")}
+          ${field("快递 ¥","shipping","number")}
+          ${field("包装 ¥","packaging","number")}
+          ${field("平台费率 %","platformFee","number")}
+          ${field("支付费率 %","paymentFee","number")}
+          ${field("退货率 %","returnRate","number")}
+          ${field("退货损耗 %","returnLoss","number")}
+          ${field("推广占比 %","adRate","number")}
+          ${field("目标净利率 %","targetNet","number")}
+        </div>
+      </details>
+
+      <details class="section">
+        <summary>4. 产品 / 合规 / 供应链</summary>
+        <div class="form-grid">
+          ${field("重量 g","weight","number")}
+          ${field("形态","formFactor","select",["普通","易碎","液体","带电"])}
+          ${field("SKU 数量","skuCount","number")}
+          ${field("尺码","sizing","select",["无","少量","多尺码"])}
+          ${field("复购","repurchase","select",["高频","中频","低频","一次性"])}
+          ${field("供应链稳定性 1–5","supplyScore","number")}
+          ${field("起订量","moq","number")}
+          ${field("发货时效","leadTime","select",["≤24h","48h","72h",">72h"])}
+          ${field("合规风险","compliance","select",["低","中","高"])}
+          ${field("资质/认证","cert")}
+          ${field("供应商","supplier")}
+          ${field("供应商链接","supplierUrl")}
+        </div>
+      </details>
+
+      <details class="section">
+        <summary>5. 样品 / 供应商核验</summary>
+        <div class="form-grid">
+          ${field("样品状态","sampleStatus","select",["待拿样","已下单","已到手","已测试","已上架"])}
+          ${field("样品记录","sampleNotes","textarea",null,true)}
+        </div>
+      </details>
+
+      <details class="section">
+        <summary>6. 7 天测款 / 复盘</summary>
+        <div class="test-grid">
+          ${field("曝光","testImpressions","number")}
+          ${field("点击","testClicks","number")}
+          ${field("加购","testAtc","number")}
+          ${field("订单","testOrders","number")}
+          ${field("退货","testReturns","number")}
+          ${field("广告费","testAdSpend","number")}
+        </div>
+        <div class="test-result">
+          <div><span>CTR</span><b>${pct(tm.ctr)}</b></div>
+          <div><span>加购率</span><b>${pct(tm.atcRate)}</b></div>
+          <div><span>转化率</span><b>${pct(tm.cvr)}</b></div>
+          <div><span>退货率</span><b>${pct(tm.returnRate)}</b></div>
+        </div>
+        <div class="diagnosis ${tm.kind}">${escapeHtml(tm.diagnosis)}</div>
+        <div class="form-grid" style="margin-top:8px">
+          ${field("测款决策","testDecision","select",["","加码","优化","停"])}
+          ${field("复盘备注","notes","textarea",null,true)}
+        </div>
+      </details>
+    `;
+
+    // bind fields
+    document.querySelectorAll("#detail [data-field]").forEach(el => {
+      el.addEventListener("input", onField);
+      el.addEventListener("change", onField);
+    });
+    document.querySelectorAll("[data-del]").forEach(el => el.addEventListener("click", () => del(el.dataset.del)));
+    document.querySelectorAll("[data-dup]").forEach(el => el.addEventListener("click", () => dup(el.dataset.dup)));
+  }
+
+  function gradeText(g) {
+    return g === "A" ? "值得打样" : g === "B" ? "先优化/可打样" : g === "C" ? "备选" : "放弃";
+  }
+
+  function onField(e) {
+    const c = active();
+    if (!c) return;
+    const key = e.target.dataset.field;
+    let val = e.target.value;
+    if (e.target.type === "number") val = num(val);
+    c[key] = val;
+    c.updatedAt = Date.now();
+    save();
+    // update summary + list without re-rendering the whole detail (keep focus)
+    const m = calcMetrics(c), sc = score(c, m), tm = testMetrics(c);
+    const summary = document.querySelector(".summary");
+    if (summary) {
+      summary.querySelector(".summary-score b").textContent = sc.total;
+      summary.querySelector(".summary-score span").textContent = `/100 · ${sc.grade} · ${gradeText(sc.grade)}`;
+      const metrics = summary.querySelectorAll(".summary-metrics b");
+      if (metrics.length >= 8) {
+        metrics[0].textContent = pct(m.grossMargin);
+        metrics[1].textContent = money(m.gross);
+        metrics[2].textContent = money(m.net);
+        metrics[3].textContent = m.maxCPA > 0 ? money(m.maxCPA) : "—";
+        metrics[4].textContent = Number.isFinite(m.breakEven) ? money(m.breakEven) : "—";
+        metrics[5].textContent = Number.isFinite(m.targetPrice) ? money(m.targetPrice) : "—";
+        metrics[6].textContent = money(m.fixed);
+        metrics[7].textContent = money(m.returnLoss);
+      }
+      const warn = summary.querySelector(".warnings");
+      if (warn) {
+        if (sc.warnings.length) {
+          warn.className = "warnings";
+          warn.innerHTML = `<b>红线/提醒</b><ul>${sc.warnings.map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul>`;
+        } else {
+          warn.className = "warnings ok";
+          warn.textContent = "暂无硬性红线。";
+        }
+      }
+    }
+    const testResult = document.querySelector(".test-result");
+    if (testResult) {
+      const vals = testResult.querySelectorAll("b");
+      if (vals.length >= 4) {
+        vals[0].textContent = pct(tm.ctr);
+        vals[1].textContent = pct(tm.atcRate);
+        vals[2].textContent = pct(tm.cvr);
+        vals[3].textContent = pct(tm.returnRate);
+      }
+      const d = document.querySelector(".diagnosis");
+      if (d) { d.className = "diagnosis " + tm.kind; d.textContent = tm.diagnosis; }
+    }
+    renderList();
+    renderNext();
+    renderStatusCards();
+  }
+
+  function del(id) {
+    const c = candidates.find(x => x.id === id);
+    if (!c) return;
+    if (!confirm(`删除“${c.name}”？`)) return;
+    candidates = candidates.filter(x => x.id !== id);
+    if (activeId === id) activeId = candidates[0]?.id || null;
+    save();
+    renderAll();
+    toast("已删除");
+  }
+
+  function dup(id) {
+    const c = candidates.find(x => x.id === id);
+    if (!c) return;
+    const copy = JSON.parse(JSON.stringify(c));
+    copy.id = uid();
+    copy.name = c.name + "（副本）";
+    copy.createdAt = Date.now();
+    copy.updatedAt = Date.now();
+    copy.status = "待调研";
+    candidates.unshift(copy);
+    activeId = copy.id;
+    filterStatus = "全部";
+    search = "";
+    $("search").value = "";
+    save();
+    renderAll();
+    toast("已复制候选");
+  }
+
+  function newCandidate() {
+    const c = {
+      id: uid(), createdAt: Date.now(), updatedAt: Date.now(),
+      name: "新候选", platform: "没想好", category: "", audience: "", scene: "", keyword: "", difference: "",
+      search: 5000, trend: "平稳", cvr: 2, listings: 5000, brandShare: 50, reviewBar: 1000, marketPrice: 0, priceBand: "主流", priceGap: "不确定",
+      price: 0, cost: 0, shipping: 4.5, packaging: 2, platformFee: 0, paymentFee: 0.6, returnRate: 5, returnLoss: 50, adRate: 0, targetNet: 20,
+      weight: 300, formFactor: "普通", skuCount: 3, sizing: "无", repurchase: "中频", gift: "中", demoScore: 3, imageScore: 3, supplyScore: 3, moq: 1, leadTime: "48h", compliance: "低", cert: "",
+      supplier: "", supplierUrl: "", sampleStatus: "待拿样", sampleNotes: "", status: "待调研", notes: "",
+      testImpressions: 0, testClicks: 0, testAtc: 0, testOrders: 0, testReturns: 0, testAdSpend: 0, testDecision: ""
+    };
+    candidates.unshift(c);
+    activeId = c.id;
+    filterStatus = "全部";
+    search = "";
+    $("search").value = "";
+    save();
+    renderAll();
+    toast("已新增候选，先填定位/价格/成本");
+  }
+
+  function renderAll() {
+    renderStatusCards();
+    renderNext();
+    renderList();
+    renderDetail();
+  }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(candidates, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "选品作战台-候选.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    toast("已导出 JSON");
+  }
+
+  function importJSON(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result));
+        if (!Array.isArray(data)) throw new Error("not array");
+        candidates = data;
+        activeId = candidates[0]?.id || null;
+        save();
+        renderAll();
+        toast("已导入 " + candidates.length + " 个候选");
+      } catch (e) {
+        toast("导入失败：不是有效的候选 JSON");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  $("newBtn").addEventListener("click", newCandidate);
+  $("exportBtn").addEventListener("click", exportJSON);
+  $("importBtn").addEventListener("click", () => $("fileInput").click());
+  $("fileInput").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) importJSON(f); e.target.value = ""; });
+  $("seedBtn").addEventListener("click", () => { if (confirm("载入示例会覆盖当前候选，继续？")) seed(true); });
+  $("search").addEventListener("input", (e) => {
+    search = e.target.value.trim();
+    ensureActiveVisible();
+    renderList();
+    renderDetail();
+  });
+
+  // init
+  load();
+  activeId = candidates[0]?.id || null;
+  renderAll();
+})();
+</script>
+</body>
+</html>
